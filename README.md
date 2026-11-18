@@ -3,6 +3,8 @@
 ![Framework](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c)
 ![Task](https://img.shields.io/badge/Task-Nuclei%20Segmentation-green)
 
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2Fijcnn69854.2026.11729171-blue)](https://doi.org/10.1109/ijcnn69854.2026.11729171)
+
 ## Authors
 Arjeesh Palai, Arko Dasgupta, Ram Sarkar, Dimitrii Kaplun, Alexander Voznesensky
 
