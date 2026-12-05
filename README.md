@@ -35,7 +35,6 @@ SAGED-Net features a hierarchical encoder-decoder architecture optimized for his
 
 ### Tri-Domain Fidelity (TDF) Loss
 
-Tri-Domain Fidelity (TDF) Loss
 To enforce anatomical consistency, we introduce the Tri-Domain Fidelity (TDF) Loss, which optimizes segmentation across three complementary domains:
 
 - Spatial Domain: Ensures pixel-level accuracy via Dice and Cross-Entropy loss.
@@ -44,11 +43,26 @@ To enforce anatomical consistency, we introduce the Tri-Domain Fidelity (TDF) Lo
 
 - Morphological Domain: Penalizes structural errors and boundary fragmentation through differentiable erosion and dilation constraints.
 
-## ![TDF Loss Diagram](assets/architecture/TDF_Loss.jpg)
+![TDF Loss Diagram](assets/architecture/TDF_Loss.jpg)
 
 ## Dataset Setup
 
 Please refer to [DATASET.md](DATASET.md) for detailed instructions on downloading and organizing the TNBC, CPM-15, CPM-17, and PanNuke datasets.
+
+## Running the code
+
+```bash
+pip install torch torchvision albumentations scipy scikit-learn matplotlib kagglehub
+```
+
+- `src/` has the model (`model.py`), the TDF loss (`loss.py`), metrics, transforms and the dataset split helpers.
+- `experiments/<dataset>/` has one notebook per dataset that downloads the data, trains with 5-fold cross validation (a fixed split for PanNuke) and evaluates.
+- `checkpoints/<dataset>/` has the trained weights for every fold. They were saved from the notebooks, so load them with the model defined in the matching notebook:
+
+```python
+ckpt = torch.load("checkpoints/TNBC/fold_1.pt", map_location="cpu")
+model.load_state_dict(ckpt["model_state"])
+```
 
 ## Results
 Please refer to [RESULTS.md](RESULTS.md) for all the experimental results of SAGED-Net
